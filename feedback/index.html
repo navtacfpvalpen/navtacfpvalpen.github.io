@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Feedback on the NAVTAC FPV demo</title>
+<link rel="canonical" href="https://navtacfpvalpen.github.io/feedback/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Played the free NAVTAC FPV demo? Say what you liked and what broke. No account needed.">
+<meta name="theme-color" content="#e7ae8b">
+<meta property="og:title" content="Played the NAVTAC FPV demo?"><meta property="og:description" content="Say what you liked and what broke. No account needed.">
+<meta property="og:image" content="https://navtacfpvalpen.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<style>
+@font-face{font-family:"Sofia Cond";src:url(../fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(../fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;color-scheme:light;background:#e7ae8b;color:#26121d;font:18px/1.5 "Sofia Sans",system-ui,sans-serif}
+h1,p{margin:0}h1,.name{font-family:"Sofia Cond","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:.96;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,68px)}
+main,header{max-width:720px;margin:auto;padding-inline:max(20px,4vw)}
+header{padding-block:16px}.name{font-size:32px;color:inherit;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+main{padding-block:clamp(20px,5vw,48px) 64px}
+main>p{margin-top:16px;max-width:54ch}
+form{display:grid;gap:24px;margin-top:32px}
+label{display:block;font-weight:700;margin-bottom:8px}label span{font-weight:500}
+textarea,input{width:100%;font:inherit;color:inherit;background:#fff6ee;border:2px solid #26121d;border-radius:4px;padding:12px 14px;display:block}
+textarea{min-height:128px;resize:vertical}
+button,.b{font:700 18px "Sofia Sans",system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:4px;background:#c81e1e;color:#fff;cursor:pointer;justify-self:start;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.b:hover{background:#a91515}button[disabled]{background:#26121d;cursor:default}
+:focus-visible{outline:3px solid #26121d;outline-offset:3px}
+small{font-size:15px;max-width:60ch}#err{font-weight:700;color:#8c0f0f}#err:empty{display:none}
+.hp{position:absolute;left:-9999px}[hidden]{display:none!important}
+#ok p{margin-block:16px 26px}#ok{outline:0}
+</style></head><body>
+<header><a class="name" href="../">NAVTAC FPV</a></header>
+<main id="ask"><h1>What did you like, and what broke?</h1>
+<p>Played the free demo? Your answer goes straight to the developer and decides what gets fixed first. You can write in English or Bulgarian.</p>
+<form id="f" novalidate>
+ <div><label for="like">What did you like?</label><textarea id="like" maxlength="3000"></textarea></div>
+ <div><label for="broke">What broke or annoyed you?</label><textarea id="broke" maxlength="3000" aria-describedby="err"></textarea></div>
+ <div><label for="pc">Your graphics card <span>(optional, helps with slow or broken pictures)</span></label><input id="pc" maxlength="200" autocomplete="off"></div>
+ <div class="hp" aria-hidden="true"><label for="site">Leave this empty</label><input id="site" tabindex="-1" autocomplete="off"></div>
+ <p id="err" role="alert"></p>
+ <button id="go">Send feedback</button>
+ <small>No account needed. The answers are kept in Google Forms. Please do not write your name, address or other personal details.</small>
+</form></main>
+<main id="ok" tabindex="-1" hidden><h1>Thank you, it is on its way</h1><p>If something else comes to mind, you can write again.</p><a class="b" href="../">Back to the game</a></main>
+<script>{
+// The Google form that keeps the answers: its public id and the number of its one text question, which gets the whole message.
+const FORM={id:'1FAIpQLSdmDZBaX8kcvIVWIScGl_t5w4kN-zPMqmZMdzqTKN7EwJ3z6w',text:'1593476789'};
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
+$('f').addEventListener('submit',async e=>{e.preventDefault();const err=$('err');err.textContent='';
+ if(!v('like')&&!v('broke')){err.textContent='Write something in one of the first two boxes.';$('like').focus();return}
+ if($('site').value){done();return}
+ const b=$('go');b.disabled=true;b.textContent='Sending…';
+ const from=new URLSearchParams(location.search).get('from')==='demo'?'the demo':'the website';
+ const d=new URLSearchParams({['entry.'+FORM.text]:`LIKED: ${v('like')||'-'}\n\nBROKE: ${v('broke')||'-'}\n\nGRAPHICS CARD: ${v('pc')||'-'}\n\nSENT FROM: ${from}`});
+ try{await fetch('https://docs.google.com/forms/d/e/'+FORM.id+'/formResponse',{method:'POST',mode:'no-cors',body:d});done()}
+ catch{err.textContent='It was not sent. Check your connection and press the button again. Your text is still here.'}
+ b.disabled=false;b.textContent='Send feedback'});
+function done(){$('ask').hidden=true;$('ok').hidden=false;$('ok').focus()}
+}</script></body></html>
